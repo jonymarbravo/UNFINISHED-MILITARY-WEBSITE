@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../dashboard/dashboard.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+
+    <style>
+  /*About Us Section*/
+  .main_container {
+    font-family: 'Roboto', sans-serif;
+    background: #ADA996;  /* fallback for old browsers */
+    background: -webkit-linear-gradient(to left, #EAEAEA, #DBDBDB, #F2F2F2, #ADA996);  /* Chrome 10-25, Safari 5.1-6 */
+    background: linear-gradient(to left, #EAEAEA, #DBDBDB, #F2F2F2, #ADA996); /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
+    min-height: 95vh;
+    margin: 0;
+    padding: 30px 10px 10px 10px;
+    border-bottom: 2px solid #013015;
+
+  }
+  .aboutus_container {
+    display: flex;
+    margin: 0 auto;
+  }
+  
+  .aboutus_assets {
+    display: flex;
+    flex-direction: column;
+    margin: 0 20px 0 0;
+    width: 100%;
+
+    span {
+      border: 2px solid #000000;
+      border-radius: 10px;
+      background-color: #000000ad;
+      padding: 20px;
+      color: #ffffff;
+      font-size: 1.2rem;
+      max-width: 100%;
+    }
+  }
+      .Company_purpose {
+        margin-top: 20px;
+      }
+
+      .accordion {
+      margin: auto;
+    }
+    .accordion-item {
+      background: #ffffff;
+      border: 1px solid #010101;
+      border-radius: 5px;
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+    .accordion-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px;
+      cursor: pointer;
+      font-weight: bold;
+      background: #f8fdf8;
+      transition: background-color 0.3s;
+    }
+    .accordion-header:hover {
+      background: #e0fddf;
+    }
+    .accordion-header i {
+      transition: transform 0.3s;
+    }
+    .accordion-body {
+      padding: 15px;
+      display: none;
+      background: #fafafa;
+    }
+    .accordion-header.active + .accordion-body {
+      display: block;
+    }
+    .accordion-header.active i {
+      transform: rotate(180deg);
+    }
+
+    .location_txt {
+      text-align: center;
+      margin: 5px 0 10px 0;
+      -webkit-text-stroke: 1px #000000;
+      color: #ffffff;
+      font-weight: 800;
+    }
+    #map-container {
+      width: 100%; /* Adjust width */
+      height: 400px; /* Adjust height */
+      border: 2px solid #000000;
+    }
+
+  .aboutus_con1 {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    margin: 0 0 0 0;
+  }
+
+  .aboutUs_logo {
+    background-color: #000000;
+    background: url(/Images/Rifle_black.jpg) no-repeat center center;
+    background-size: cover;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    width: 100%;
+    padding: 20px;
+    border: 2px solid #010101;
+
+    img {
+      width: 290px;
+      height: auto;
+    }
+    h2 {
+      color: #ffffffdc;
+      font-weight: 800;
+      font-size: 1.1rem;
+    }
+  }
+
+.dropdown_groups {
+      display: flex;
+      margin-top: 15px;
+    }
+
+    .btn-group {
+      position: relative;
+     
+    }
+
+    .btn {
+      margin-right: 10px;
+      padding: 10px 20px;
+      font-size: 20px;
+      border: 2px solid #000000;
+      cursor: pointer;
+      background: #0000009a;
+      color: #ffffff;
+      border-radius: 10px;
+      display: inline-block;
+    }
+    .btn:hover {
+      background: #ffffff;
+      color: #000000;
+    }
+
+    .btn-lg {
+      padding: 20px;
+      font-size: 18px;
+    }
+
+    .fa-angle-down {
+      margin-left: 15px;
+    }
+
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      background-color: #000000;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      min-width: 160px;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+      z-index: 1;
+    }
+
+    .dropdown-menu a {
+      padding: 10px 15px;
+      color: #ffffff;
+      text-decoration: none;
+      list-style: none;
+      display: block;
+    }
+
+    .dropdown-menu a:hover {
+      background-color: #f1f1f1;
+      color: #000000;
+    }
+
+    .content {
+      display: none;
+      margin-top: 20px;
+      padding: 15px;
+      border: 1px solid #010101;
+      background-color: #ffffff;
+      border-radius: 5px;
+      width: 100%;
+
+      p {
+        margin: 5px 0 10px 0;
+      }
+      a {
+        text-decoration: none;
+        color: #0519cf;
+        font-weight: bold;
+        cursor: pointer;
+      }
+      button {
+        padding: 10px;
+        cursor: pointer;
+      }
+    }
+
+    .gallery {
+      padding: 10px;
+      background: #111111c0;
+    }
+
+    .gallery-container {
+      width: 100%;
+      height: fit-content;
+      border: 1px solid #ffffff;
+      border-radius: 5px;
+      background: #000000;  /* fallback for old browsers */
+background: -webkit-linear-gradient(to left, #013101, #000000);  /* Chrome 10-25, Safari 5.1-6 */
+background: linear-gradient(to left, #013101, #000000); /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
+    }
+
+    .carousel {
+      position: relative;
+      display: flex;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .carousel-inner {
+      display: flex;
+      width: 100%;
+      transition: transform 0.3s ease-in-out;
+    }
+
+    .carousel-item {
+      width: 100%;
+      flex: 0 0 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .carousel img, .carousel video {
+      border: none;
+      border-radius: 5px;
+      width: 100%;
+      height: 360px;
+      object-fit: cover;
+    }
+
+    .carousel-control-prev,
+    .carousel-control-next {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background-color: rgba(0, 0, 0, 0.5);
+      color: white;
+      border: none;
+      cursor: pointer;
+      padding: 50px;
+      border-radius: 50%;
+      font-size: 2rem;
+    }
+
+    .carousel-control-prev {
+      left: 20px;
+    }
+
+    .carousel-control-next {
+      right: 20px;
+    }
+
+    /* Additional Styling */
+    .carousel-container {
+      padding: 10px;
+      width: 100%;
+      display: block;
+    }
+  
+    </style>
+
+</head>
+<body>
+       <!-- Navbar Section -->
+<nav class="navbar">
+    <div class="navbar__container">
+      <a href="#home" id="navbar__logo"><img src="/Images/Expandable.svg" alt="Logo that says GYM HUB"></a>
+      <div class="navbar__toggle" id="mobile-menu">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </div>
+      <ul class="navbar__menu">
+        <li class="navbar__item">
+          <a href="#home"><i class="fa-solid fa-house"></i></a>
+          <a href="#home" class="navbar__links" id="home-page">HOME</a>
+        </li>
+        <li class="navbar__item">
+          <a href="#about"><i class="fa-solid fa-users"></i></a>
+          <a href="#about" class="navbar__links" id="about-page">ABOUT US</a>
+        </li>
+        <li class="navbar__item">
+          <a href="#services"><i class="fa-solid fa-shield"></i></a>
+          <a href="#services" class="navbar__links" id="services-page">SERVCICES</a>
+        </li>
+        <li class="navbar__item">
+          <a href="#products"><i class="fa-solid fa-crosshairs"></i></a>
+          <a href="#products" class="navbar__links" id="products-page">PRODUCTS</a>
+        </li>
+        <li class="navbar__item">
+          <a href="#testimonials"><i class="fa-solid fa-comment"></i></a>
+          <a href="#testimonials" class="navbar__links" id="testimonials-page">TESTIMONIALS</a>
+        </li>
+        <li class="navbar__item">
+          <hr style="width: 90%; margin-bottom: 20px; height:4px;">
+           <a href="#" class="navbar__links" style="text-align: left; font-size: 1rem;">Book Appointment</a>
+          </li>
+        </li>
+      </ul>
+    </div>
+  </nav>
+  
+  <!-- Main Content Section -->
+  <div class="main__content">
+
+    <!--Home Section-->
+    <section id="home" class="hero">
+      <button class="log_out">LOG OUT</button>
+      <div class="hero_container">
+        <h1>Excellence in Every Round, <br>Trust in Every Trigger Pull.</h1>
+        <p>Our commitment to quality ensures you’re always ready for the moment. 
+       <br>Experience reliability and power you can depend on.</p>
+          <div class="hero_btn">
+        <button>UNLOCK YOUR FIREPOWER</button>
+      </div>
+      </div>
+    </section>
+  
+
+    <!--About Us section-->
+    <section id="about" class="main_container">
+      <div class="aboutus_container">
+
+        <div class="aboutus_assets">
+
+          <span>"Welcome to Jon's Barracks, your trusted source for premium firearms, rifles, and ammunition.
+            We offer only 100% original, authentic products—no fakes, just powerful, reliable firepower.
+            Quality and performance are at the core of everything we provide."</span>
+
+            <div class="Company_purpose">
+              
+            <div class="accordion" id="accordionExample">
+              <div class="accordion-item">
+                <div class="accordion-header">
+                  <h4>Real Purpose about this website.</h4>
+                  <i class="fas fa-angle-down"></i>
+                </div>
+                <div class="accordion-body">
+                  <strong>This website is For Entertainment Purposes Only.</strong> All informations and products like firearms and guns are not true except the information about the developer of this website.
+                </div>
+              </div>
+          
+              <div class="accordion" id="accordionExample">
+                <div class="accordion-item">
+                  <div class="accordion-header">
+                    <h4>What we do?</h4>
+                    <i class="fas fa-angle-down"></i>
+                  </div>
+                  <div class="accordion-body">
+                    <strong>At JON'S BARRACKS</strong>, we equip warriors and protectors with the tools they need to stand their ground. From precision firearms to reliable ammunition, we deliver gear forged for strength, built for battle, and trusted for survival. Your mission is ours—stay armed, stay ready.
+                  </div>
+                </div>
+
+                <div class="accordion" id="accordionExample">
+                  <div class="accordion-item">
+                    <div class="accordion-header">
+                      <h4>Why trust us?</h4>
+                      <i class="fas fa-angle-down"></i>
+                    </div>
+                    <div class="accordion-body">
+                      <strong>At JON'S BARRACKS.</strong> 
+                      trust is earned, not given. Our firearms come from the most trusted names in high-firepower nations, guaranteeing unmatched quality and authenticity. 
+                      We stand by every weapon, every round—battle-tested and mission-ready. When it comes to your safety and defense, we deliver nothing less than excellence. With us, you're not just a customer; you're an ally.
+                    </div>
+                  </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <h2 class="location_txt">BARRACK'S LOCATION</h2>
+  <div id="map-container">
+    <iframe 
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3949.224255982606!2d125.5074175!3d7.0827601999999995!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x32f913c29cfc9f67%3A0xb2c51794289cbc8d!2sPalmera%20II!5e0!3m2!1sen!2sph!4v1700000000000!5m2!1sen!2sph" 
+      width="100%" 
+      height="100%" 
+      style="border:0;" 
+      allowfullscreen="" 
+      loading="lazy" 
+      referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+  </div>
+
+    </div>
+
+    <div class="aboutus_con1">
+
+      <div class="aboutUs_logo">
+      <img src="/Images/Expandable.svg" alt="Army Standing">
+      <h2>"HOME OF TRAINING, DISCIPLINE, AND DUTY"</h2>
+    </div>
+
+      <div class="dropdown_groups">
+        <div class="btn-group">
+          <button class="btn btn-secondary btn-lg dropdown-toggle" type="button" id="dropdownMenuButton1" aria-expanded="false">
+            See More About Us
+            <i class="fa-solid fa-angle-down"></i>
+          </button>
+          <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1">
+            <li><a href="#" class="dropdown-item" data-target="company-owner">Company Owner</a></li>
+            <li><a href="#" class="dropdown-item" data-target="developer">Software Developer</a></li>
+          </ul>
+        </div>
+    
+        <div class="btn-group">
+          <button class="btn btn-secondary btn-lg dropdown-toggle" type="button" id="dropdownMenuButton2" aria-expanded="false">
+            Products Informations
+            <i class="fa-solid fa-angle-down"></i>
+          </button>
+          <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton2">
+            <li><a href="#" class="dropdown-item" data-target="products-quality">Products Qualities</a></li>
+            <li><a href="#" class="dropdown-item" data-target="gallery">Gallery</a></li> <!-- This is the gallery item -->
+            <li><button style="padding: 10px; border: none; margin: 10px; width: 88%;" class="dropdown-item">ARMORY</button></li>
+          </ul>
+        </div>
+      </div>
+    
+      <div id="company-owner" class="content">
+        <h3>About the Founder</h3>
+        <p>Jonymar Barrete, the visionary behind JON'S BARRACKS, is a passionate entrepreneur dedicated to providing high-quality and original firearms to enthusiasts and professionals alike. 
+          With years of expertise and a steadfast commitment to excellence, Jonymar has built a company that values integrity, trust, and customer satisfaction above all. 
+          His unwavering drive to ensure safety and authenticity in every product has made JON'S BARRACKS a trusted name in the industry. 
+          Jonymar’s journey is a testament to the power of hard work, vision, and a relentless pursuit of perfection.</p>
+      </div>
+    
+      <div id="developer" class="content">
+        <h3>Who is the goddamn developer of this website?</h3>
+        <p>The Software Developer of this website is an attractive man named <a href="https://www.facebook.com/jonymar.barrete.1?_rdc=1&_rdr" target="_blank" rel="noopener noreferrer">Jonymar Barrete</a>
+          . He just created this worthless/useless shit in order for him to support his fucking studpidity. 
+          However, this man has a dream, a dream to be the best website developer you'll have ever seen.
+        </p>
+        <button>Read More About Him!</button>
+      </div>
+    
+      <div id="products-quality" class="content">
+        <h2>Products Quality</h2>
+        <p>At JON'S BARRACKS, we take pride in delivering unmatched firepower with our arsenal of firearms, rifles, and ammunition. 
+          Sourced from the world's leading military-grade manufacturers, our products embody precision, durability, and lethal efficiency. These weapons are forged in high-firepower nations, tested for battle-ready performance, and designed to exceed the expectations of professionals and enthusiasts alike. 
+          When you choose JON'S BARRACKS, you’re arming yourself with the best—gear trusted by forces worldwide.</p>
+          <button>Take A Look</button>
+      </div>
+    
+      <!-- Gallery Section -->
+      <div id="gallery" class="content gallery">
+        <div class="gallery-container">
+          <div class="carousel">
+            <div class="carousel-inner">
+              <!-- Combined Photo and Video Slide -->
+              <div class="carousel-item active">
+                <img src="/Images/firing_1.jpg" alt="Rifle">
+              </div>
+              <div class="carousel-item">
+                <img src="/Images/Firing_2.jpg" alt="Rifle">
+              </div>
+              <div class="carousel-item">
+                <img src="/Images/Firing_3.jpg" alt="Rifle">
+              </div>
+              <div class="carousel-item">
+                <img src="/Images/Firing_4.jpg" alt="Rifle">
+              </div>
+              <div class="carousel-item">
+                <img src="/Images/Firing_5.jpg" alt="Rifle">
+              </div>
+              <div class="carousel-item">
+                <img src="/Images/Rifle_black.jpg" alt="Rifle">
+              </div>
+              <div class="carousel-item">
+                <video width="100%" controls>
+                  <source src="/Images/Video_1.mp4" type="video/mp4">
+                </video>
+              </div>
+              <div class="carousel-item">
+                <video width="100%" controls>
+                  <source src="/Images/Video_2.mp4" type="video/mp4">
+                </video>
+              </div>
+            </div>
+            <button class="carousel-control carousel-control-prev" id="prevBtn">
+              <i class="fas fa-angle-left"></i>
+            </button>
+            <button class="carousel-control carousel-control-next" id="nextBtn">
+              <i class="fas fa-angle-right"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+      
+
+    </div>
+
+  </div>
+    </section>
+
+
+    <!--Services Section-->
+    <section id="services" class="services_container">
+      <div class="inside_container">
+
+        <div class="container_1">
+          <img src="/Images/Services-Firing.svg" alt="Firing Session">
+          <div class="txt_1">
+            <h2>Gunfire Training Session</h2>
+            <span>At JON'S BARRACKS, our gunfire training sessions are tailored to instill precision, control, and safety in firearm handling. 
+              Led by expert instructors, these sessions teach proper aiming, trigger discipline, and situational awareness, ensuring you are confident and capable whether at the range or in the field. 
+              Join us to hone your skills and become a responsible marksman.</span>
+              <button>BOOK AN APPOINTMENT</button>
+          </div>
+        </div>
+        <hr>
+        <div class="container_2">
+          <div class="txt_2">
+            <h2>Responsible Gun Ownership Seminar</h2>
+            <span>Our seminars focus on fostering a culture of accountability and discipline among firearm owners. 
+              Learn the essentials of proper gun handling, storage, and usage, along with the critical importance of safety in every setting.
+               This seminar is your guide to being a responsible gun owner, ensuring the safety of yourself and those around you.</span>
+              <button>BOOK AN APPOINTMENT</button>
+          </div>
+          <img src="/Images/Seminars.svg" alt="Seminar Session">
+        </div>
+
+      </div>
+    </section>
+
+    <section id="products" class="products_container">
+      <div class="p1_container">
+
+          <div class="armory_logo">
+            <img src="/Images/ARMORY.png" alt="Armory Logo">
+            <span>BARRACKS ARMORY</span>
+          </div>
+
+          <span>WHAT WE HAVE?</span>
+
+        <div class="armory_con">
+
+          <div class="armory_weapons">
+            <img class="rifle" src="/Images/Rifle_logo.png" alt="Rifle">
+            <h2>Firepower Rifles</h2>
+            <p>Our rifles are forged for precision and reliability.</p>
+            <p>Engineered to dominate in any battlefield condition.</p>
+            <p>Trusted by warriors, designed for excellence.</p>
+            <p>Every shot delivers unmatched power and accuracy.</p>
+          </div>
+          <div class="armory_weapons" style="margin-top: 25px;">
+            <img class="pistol" src="/Images/Pistol_logo.png" alt="Pistol">
+            <h2>Firepower Pistols</h2>
+            <p>Compact power for swift and decisive action.</p>
+            <p>Our pistols are crafted for reliability and ease of use.</p>
+            <p>Built to deliver precision under pressure.</p>
+            <p>Lightweight, durable, and ready for any mission.</p>
+          </div>
+          <div class="armory_weapons">
+            <img class="grenade" src="/Images/grenade_logo.png" alt="Grenade">
+            <h2>Firepower Grenade</h2>
+            <p>Grenades built for maximum impact and precision.</p>
+            <p>Arm yourself with power that changes the tide.</p>
+            <p>Designed for tactical superiority in critical moments.</p>
+            <p>Our grenades ensure controlled destruction when it matters most.</p>
+          </div>
+
+        </div>
+
+        <button>ENTER ARMORY</button>
+
+      </div>
+    </section>
+  
+    <section id="testimonials" class="testimonial_container">
+      <div class="t1_container">
+
+        <div class="Testimonial_txt">
+          <img src="/Images/OWL.png" alt="Logo">
+          <h1>FIELD REPORTS</h1>
+          <hr>
+          <span>Straight from the Frontlines: <br>Battle-Tested Gear, Real Warrior Feedback.</span>
+        </div>
+
+        <!-- Button Group for Switching Content -->
+        <div class="button-group">
+          <button class="button" id="comments-trigger">Comments</button>
+          <button class="button" id="media-trigger">Photos/Videos</button>
+        </div>
+        
+        <!-- Content Wrapper -->
+        <div class="content-wrapper">
+        
+          <!-- Comments Section -->
+          <div class="customers_comment" id="comments-section">
+
+            <div class="comment_1">
+            <div class="user-feedback">
+              <div class="user-title"><i class="fa-solid fa-user"></i>John Flourenz Patisoy Uv</div>
+              <div class="rate_stars">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star-half-alt"></i>
+              </div>
+              <p>"Locked and loaded! This gear is mission-ready and performs under pressure. Couldn't ask for better equipment in the field!"</p>
+            </div>
+            <div class="user-feedback">
+              <div class="user-title"><i class="fa-solid fa-user"></i>Raymart Makatogshit</div>
+              <div class="rate_stars">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star-half-alt"></i>
+              </div>
+              <p>"Top-tier firepower! Your rifles and ammunition are the definition of tactical excellence. Ready to deploy anytime!"</p>
+            </div>
+          </div>
+
+          <div class="comment_2">
+            <div class="user-feedback">
+              <div class="user-title"><i class="fa-solid fa-user"></i>Patixaii Llyn Omang</div>
+              <div class="rate_stars">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+              </div>
+              <p>"In the trenches or on the range, this gear is my go-to. Precision-crafted and battle-tested. Salute to the best!"</p>
+            </div>
+            <div class="user-feedback">
+              <div class="user-title"><i class="fa-solid fa-user"></i>Watapampa Belle</div>
+              <div class="rate_stars">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+              </div>
+              <p>"Your products pass the ultimate combat test—unwavering accuracy and dependability under any conditions. Hooah!"</p>
+            </div>
+          </div>
+
+          <div class="comment_3">
+            <div class="user-feedback">
+              <div class="user-title"><i class="fa-solid fa-user"></i>Gaviola Wawixx Uv</div>
+              <div class="rate_stars">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+              </div>
+              <p>"Semper Fi! These products have earned their stripes—reliable, durable, and built like a tank. Absolute battlefield essentials."</p>
+            </div>
+            <div class="user-feedback">
+              <div class="user-title"><i class="fa-solid fa-user"></i>Ybanez Patrick</div>
+              <div class="rate_stars">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star-half-alt"></i>
+              </div>
+              <p>"A five-star general’s choice! From the first trigger pull to the last, this equipment is pure perfection. Ready for any mission!"</p>
+            </div>
+          </div>
+
+          </div>
+
+        
+          <!-- Photos/Videos Section (Carousel) -->
+          <div class="section" id="media-section">
+            <div class="carousel-frame">
+
+              <div class="carousel-line">
+
+                <div class="carousel-element">
+                  <div class="carousel_txt">
+                    <h4>John Flourenz</h4>
+                  <span>"It's legit guys! A 100% legit."</span>
+                  </div>
+                  <img src="/Images/HOME-BG.jpg" alt="Customer Photo">
+                </div>
+
+                <div class="carousel-element">
+                  <div class="carousel_txt">
+                  <h4>Raymart Patisoy</h4>
+                  <span>"Oh man, I love this! Gotta do some practice shooting with this."</span>
+                  <video controls>
+                    <source src="/Images/Video_1.mp4" type="video/mp4">
+                  </video>
+                  </div>
+                </div>
+
+                <div class="carousel-element">
+                  <div class="carousel_txt">
+                  <h4>Chikay Omang</h4>
+                  <span>"Thank you seller! Your products is great and I actually like it"</span>
+                  <img src="/Images/HOME-BG.jpg" alt="Customer Photo">
+                </div>
+              </div>
+
+                <div class="carousel-element">
+                  <div class="carousel_txt">
+                  <h4>Belle Cougar</h4>
+                  <span>"Thank you seller! Now I'm ready to rob some motherfuckers, who's willing to join me?"</span>
+                  <img src="/Images/HOME-BG.jpg" alt="Customer Photo">
+                </div>
+              </div>
+
+            </div>
+        
+              <!-- Carousel Controls -->
+              <div class="carousel-controls">
+                <button onclick="rotateCarousel('prev')"><i class="fas fa-chevron-left"></i></button>
+                <button onclick="rotateCarousel('next')"><i class="fas fa-chevron-right"></i></button>
+              </div>
+
+            </div>
+          </div>
+        
+        </div>
+
+      </div>
+    </section>
+
+  </div>
+
+
+    <script src="../dashboard/dashboard.js">
+
+
+    </script>
+</body>
+</html>
